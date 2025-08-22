@@ -1,0 +1,68 @@
+def show_menu():
+    print("\nBitwise Operations Menu:")
+    print("1. AND (&)")
+    print("2. OR (|)")
+    print("3. XOR (^)")
+    print("4. LEFT SHIFT (<<)")
+    print("5. RIGHT SHIFT (>>)")
+    print("6. NOT (~)")
+    print("0. Exit")
+
+def to_binary(value):
+    return format(value, 'b')  # Converts to binary string without '0b'
+
+def display_binary(label, value):
+    print(f"{label}: {value} (binary: {to_binary(value)})")
+
+def main():
+    while True:
+        show_menu()
+        choice = input("Select an operation (0-6): ")
+
+        if choice == '0':
+            print("Exiting program. Goodbye!")
+            break
+
+        elif choice in ['1', '2', '3']:
+            a = int(input("Enter first integer: "))
+            b = int(input("Enter second integer: "))
+            if choice == '1':
+                result = a & b
+                op = '&'
+            elif choice == '2':
+                result = a | b
+                op = '|'
+            else:
+                result = a ^ b
+                op = '^'
+            print(f"\nResult of {a} {op} {b}:")
+            display_binary("First", a)
+            display_binary("Second", b)
+            display_binary("Result", result)
+
+        elif choice in ['4', '5']:
+            a = int(input("Enter integer: "))
+            shift = int(input("Enter number of bits to shift: "))
+            if choice == '4':
+                result = a << shift
+                op = '<<'
+            else:
+                result = a >> shift
+                op = '>>'
+            print(f"\nResult of {a} {op} {shift}:")
+            display_binary("Original", a)
+            display_binary("Result", result)
+
+        elif choice == '6':
+            a = int(input("Enter integer: "))
+            result = ~a
+            print(f"\nResult of ~{a}:")
+            display_binary("Original", a)
+            # Masking to show 32-bit result
+            display_binary("Result", result & 0xFFFFFFFF)
+
+        else:
+            print("Invalid choice. Please select a valid option.")
+
+if __name__ == "__main__":
+    main()
